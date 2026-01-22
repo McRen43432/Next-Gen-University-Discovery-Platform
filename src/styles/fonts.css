@@ -1,0 +1,10 @@
+/* Cyber-Bento Glassmorphism Typography */
+
+/* Space Grotesk - для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Inter - для основного текста */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* JetBrains Mono - для акцентов и цифр */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
