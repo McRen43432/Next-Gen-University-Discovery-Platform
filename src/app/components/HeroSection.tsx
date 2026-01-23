@@ -1,8 +1,12 @@
 import { Search, Sparkles, TrendingUp, MapPin } from 'lucide-react';
 import { useState } from 'react';
 
-export function HeroSection() {
-  const [searchQuery, setSearchQuery] = useState('');
+interface HeroSectionProps {
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+}
+
+export function HeroSection({ searchQuery, setSearchQuery }: HeroSectionProps) {
   const [isFocused, setIsFocused] = useState(false);
 
   const quickSearches = [
@@ -12,7 +16,7 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative pt-40 pb-20 px-6">
+    <section id="hero" className="relative pt-40 pb-20 px-6">
       <div className="max-w-[900px] mx-auto text-center">
         {/* Hero Heading */}
         <div className="mb-4">
@@ -48,7 +52,10 @@ export function HeroSection() {
                 onBlur={() => setIsFocused(false)}
                 className="flex-1 bg-transparent outline-none text-white placeholder:text-white/40"
               />
-              <button className="px-6 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C4EE6] text-white transition-all flex items-center gap-2">
+              <button 
+                onClick={() => document.getElementById('university-results')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-6 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C4EE6] text-white transition-all flex items-center gap-2"
+              >
                 <Search className="w-4 h-4" />
                 <span>Найти</span>
               </button>

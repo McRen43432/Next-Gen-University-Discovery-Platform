@@ -1,0 +1,13 @@
+{
+  "typescript.preferences.noSemicolons": "off",
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.git": true,
+    "**/dist": true
+  },
+  "css.validate": false,
+  "less.validate": false,
+  "scss.validate": false
+}

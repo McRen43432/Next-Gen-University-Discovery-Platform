@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+import { useState, useEffect } from 'react';
+import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 import { TrendingUp, DollarSign, Calculator, Zap } from 'lucide-react';
 import * as Slider from '@radix-ui/react-slider';
+import { motion } from 'framer-motion';
 
 export function ROITracker() {
   const [tuitionCost, setTuitionCost] = useState(150000);
   const [avgSalary, setAvgSalary] = useState(120000);
+  const roi = tuitionCost / avgSalary;
 
   // Calculate ROI data based on tuition and salary
   const calculateROIData = () => {
@@ -60,7 +62,7 @@ export function ROITracker() {
   };
 
   return (
-    <section className="px-6 py-20 relative">
+    <section id="roi" className="px-6 py-20 relative">
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -154,9 +156,14 @@ export function ROITracker() {
                     <TrendingUp className="w-4 h-4 text-[#10B981]" />
                     <span className="text-xs text-white/60">10-Year ROI</span>
                   </div>
-                  <div className="font-mono font-bold text-2xl text-[#10B981]">
-                    {roiPercentage}%
-                  </div>
+                  <motion.div 
+                    className="font-mono font-bold text-2xl text-[#10B981]"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    {Math.round(roi * 100)}%
+                  </motion.div>
                 </div>
 
                 <div className="col-span-2 p-6 rounded-xl bg-gradient-to-br from-[#8B5CF6]/20 to-[#06B6D4]/20 border border-[#8B5CF6]/30">

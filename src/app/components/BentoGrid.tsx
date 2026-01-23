@@ -1,52 +1,30 @@
 import { UniversityCard } from './UniversityCard';
 import { Sparkles, TrendingUp } from 'lucide-react';
 
-export function BentoGrid() {
-  const topUniversities = [
-    {
-      name: 'MIT',
-      location: 'Cambridge, MA',
-      image: 'https://images.unsplash.com/photo-1732596290220-1d73b74f24e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxNSVQlMjB1bml2ZXJzaXR5fGVufDF8fHx8MTc2OTA5OTcxOHww&ixlib=rb-4.1.0&q=80&w=1080',
-      roi: 98,
-      avgSalary: '$140K',
-      acceptanceRate: '6%',
-      ranking: 1,
-      featured: true,
-      trending: true,
-    },
-    {
-      name: 'Stanford',
-      location: 'Stanford, CA',
-      image: 'https://images.unsplash.com/photo-1676354555185-df7a1eb39608?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxTdGFuZm9yZCUyMGNhbXB1c3xlbnwxfHx8fDE3NjkwOTk3MTh8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      roi: 96,
-      avgSalary: '$135K',
-      acceptanceRate: '4%',
-      ranking: 2,
-      trending: true,
-    },
-    {
-      name: 'Harvard',
-      location: 'Cambridge, MA',
-      image: 'https://images.unsplash.com/photo-1622397333309-3056849bc70b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxIYXJ2YXJkJTIwdW5pdmVyc2l0eXxlbnwxfHx8fDE3NjkwOTk3MTh8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      roi: 95,
-      avgSalary: '$130K',
-      acceptanceRate: '5%',
-      ranking: 3,
-      featured: true,
-    },
-    {
-      name: 'UC Berkeley',
-      location: 'Berkeley, CA',
-      image: 'https://images.unsplash.com/photo-1680226425348-cedaf70ec06d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzJTIwYnVpbGRpbmd8ZW58MXx8fHwxNzY5MDc3NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      roi: 92,
-      avgSalary: '$125K',
-      acceptanceRate: '15%',
-      ranking: 4,
-    },
-  ];
+interface University {
+  id: number;
+  name: string;
+  city: string;
+  tuition_fee: number;
+  graduate_salary: number;
+  employment_rate: number;
+  description: string;
+}
+
+interface BentoGridProps {
+  universities: University[];
+  searchQuery: string;
+}
+
+export function BentoGrid({ universities, searchQuery }: BentoGridProps) {
+  const filteredUniversities = universities.filter(uni =>
+    uni.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    uni.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    uni.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
-    <section className="px-6 py-20">
+    <section id="university-results" className="px-6 py-20">
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-12">
@@ -71,7 +49,7 @@ export function BentoGrid() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Large Featured Card - 60% width */}
           <div className="lg:col-span-7">
-            <UniversityCard {...topUniversities[0]} />
+            {filteredUniversities.length > 0 && <UniversityCard {...filteredUniversities[0]} />}
           </div>
 
           {/* Trend Widget - 40% width */}
@@ -114,16 +92,12 @@ export function BentoGrid() {
             </div>
           </div>
 
-          {/* Bottom Row - 3 Cards */}
-          <div className="lg:col-span-4">
-            <UniversityCard {...topUniversities[1]} />
-          </div>
-          <div className="lg:col-span-4">
-            <UniversityCard {...topUniversities[2]} />
-          </div>
-          <div className="lg:col-span-4">
-            <UniversityCard {...topUniversities[3]} />
-          </div>
+          {/* Bottom Row - Remaining Cards */}
+          {filteredUniversities.slice(1).map((uni) => (
+            <div key={uni.id} className="lg:col-span-4">
+              <UniversityCard {...uni} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

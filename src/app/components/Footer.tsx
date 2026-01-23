@@ -3,6 +3,14 @@ import { Github, Twitter, Linkedin, Mail, Heart } from 'lucide-react';
 export function Footer() {
   const currentYear = 2026;
 
+  const handleLinkClick = (link: string) => {
+    alert(`Переход к: ${link}\n\nЭта функция будет реализована в полной версии сайта.`);
+  };
+
+  const handleSocialClick = (platform: string) => {
+    alert(`Открытие ${platform}\n\nСсылка будет добавлена в полной версии.`);
+  };
+
   const footerLinks = {
     Продукт: ['Вузы', 'Профессии', 'ROI Tracker', 'Сравнение', 'API'],
     Ресурсы: ['Документация', 'Блог', 'Исследования', 'Вебинары', 'FAQ'],
@@ -18,7 +26,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative px-6 py-20 mt-20">
+    <footer id="footer" className="relative px-6 py-20 mt-20">
       <div className="max-w-[1400px] mx-auto">
         {/* Top Section */}
         <div className="glass rounded-[24px] p-12 mb-8">
@@ -43,14 +51,14 @@ export function Footer() {
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
-                    <a
+                    <button
                       key={social.label}
-                      href={social.href}
+                      onClick={() => handleSocialClick(social.label)}
                       aria-label={social.label}
                       className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all hover:border-[#8B5CF6]/30"
                     >
                       <Icon className="w-4 h-4" />
-                    </a>
+                    </button>
                   );
                 })}
               </div>
@@ -63,12 +71,12 @@ export function Footer() {
                 <ul className="space-y-3">
                   {links.map((link) => (
                     <li key={link}>
-                      <a
-                        href="#"
-                        className="text-sm text-white/60 hover:text-white transition-colors"
+                      <button
+                        onClick={() => handleLinkClick(link)}
+                        className="text-sm text-white/60 hover:text-white transition-colors text-left"
                       >
                         {link}
-                      </a>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -103,3 +111,4 @@ export function Footer() {
     </footer>
   );
 }
+ 
